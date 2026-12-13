@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Vaultly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="auth-body">
+  <header class="auth-top">
+    <a class="brand" href="/login.html"><span class="brand-mark">V</span>Vaultly</a>
+    <a class="top-link" href="/login.html">Sign in</a>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <p class="eyebrow">// new account</p>
+      <h1>Create your account</h1>
+      <p class="sub">It takes less than a minute.</p>
+
+      <form id="register-form" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Your full name" autocomplete="name" />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+
+        <label for="password">Password</label>
+        <div class="field">
+          <input id="password" name="password" type="password" placeholder="Create a password" autocomplete="new-password" />
+          <button type="button" class="toggle-pw" data-target="password">Show</button>
+        </div>
+
+        <div id="strength" class="strength" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p id="strength-label" class="strength-label">Password strength</p>
+        <ul class="rules">
+          <li id="rule-length">At least 8 characters</li>
+          <li id="rule-number">At least 1 number</li>
+        </ul>
+
+        <button type="submit" id="submit-btn" class="submit">Register</button>
+        <p id="message" class="message" role="alert"></p>
+      </form>
+
+      <p class="switch">Already registered? <a href="/login.html">Sign in</a></p>
+    </div>
+    <p class="auth-note">We never store your password as plain text.</p>
+  </main>
+
+  <script src="/auth.js"></script>
+  <script>initRegisterPage();</script>
+</body>
+</html>

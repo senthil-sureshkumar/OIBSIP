@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Vaultly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="dash-body">
+  <aside class="sidebar">
+    <a class="brand" href="/dashboard"><span class="brand-mark">V</span>Vaultly</a>
+
+    <nav class="side-nav" aria-label="Dashboard">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#account">Account</a>
+      <a href="#security">Security</a>
+    </nav>
+
+    <div class="side-user">
+      <div id="avatar" class="avatar" aria-hidden="true">?</div>
+      <div class="side-user-text">
+        <span class="side-user-label">Signed in</span>
+        <button id="logout-btn" class="logout" type="button">Logout</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <header id="overview" class="dash-head">
+      <p class="eyebrow">// overview</p>
+      <h1 id="welcome">Welcome!</h1>
+      <p class="sub">You are signed in. This page is protected: without a session you are sent back to the login page.</p>
+    </header>
+
+    <section id="account" class="panel">
+      <h2>Account</h2>
+      <dl class="details">
+        <div><dt>Name</dt><dd id="user-name">…</dd></div>
+        <div><dt>Email</dt><dd id="user-email">…</dd></div>
+        <div><dt>Member since</dt><dd id="user-joined">…</dd></div>
+        <div><dt>Last login</dt><dd id="user-last-login">…</dd></div>
+      </dl>
+    </section>
+
+    <section id="security" class="panel">
+      <h2>Security</h2>
+      <ul class="checks">
+        <li><span class="pill">ON</span> Password stored as a salted bcrypt hash, never as plain text</li>
+        <li><span class="pill">ON</span> Session kept in an httpOnly cookie that scripts cannot read</li>
+        <li><span class="pill">ON</span> Server-side session check, so the page cannot be opened by URL alone</li>
+        <li><span class="pill">1H</span> Session ends after one hour, or right away when you log out</li>
+      </ul>
+    </section>
+
+    <p id="message" class="message" role="alert"></p>
+  </main>
+
+  <script src="/dashboard.js"></script>
+</body>
+</html>

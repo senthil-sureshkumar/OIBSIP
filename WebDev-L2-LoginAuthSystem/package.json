@@ -1,0 +1,17 @@
+{
+  "name": "oibsip-login-auth-system",
+  "version": "1.0.0",
+  "description": "Login authentication system built with Node.js, Express, bcryptjs and sessions (OIBSIP Web Development, Level 2 Task 4).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["express", "authentication", "bcrypt", "session"],
+  "author": "Senthil Sureshkumar",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0"
+  }
+}
