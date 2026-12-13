@@ -1,0 +1,212 @@
+/* ===== Calculator: warm "desk gadget" look ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --desk: #d8d2c4;
+  --body: #ece8df;
+  --body-edge: #bdb6a5;
+  --key: #faf8f3;
+  --key-edge: #c9c2b2;
+  --key-text: #2a2926;
+  --dark-key: #3b3a37;
+  --dark-edge: #1f1e1c;
+  --orange: #e5560f;
+  --orange-edge: #a53c07;
+  --brick: #b4432f;
+  --brick-edge: #7d2a1b;
+  --lcd-bg: #1e241d;
+  --lcd-text: #c6f08f;
+  --lcd-dim: #7f9a62;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 20px 16px;
+  background: var(--desk);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+  background-size: 6px 6px;
+  font-family: "DM Sans", "Segoe UI", system-ui, Arial, sans-serif;
+  color: var(--key-text);
+}
+
+.calculator {
+  width: 100%;
+  max-width: 330px;
+  padding: 18px 18px 22px;
+  background: var(--body);
+  border-radius: 26px;
+  border: 1px solid #f7f4ee;
+  box-shadow:
+    0 2px 0 #fff inset,
+    0 -6px 0 var(--body-edge) inset,
+    0 24px 40px rgba(60, 50, 30, 0.28),
+    0 3px 6px rgba(60, 50, 30, 0.2);
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 2px 4px 12px;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: #8a8372;
+}
+
+/* ----- Screen (LCD) ----- */
+.screen {
+  min-height: 98px;
+  padding: 12px 16px 10px;
+  margin-bottom: 18px;
+  background: var(--lcd-bg);
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5) inset, 0 1px 0 #fff;
+  text-align: right;
+  overflow: hidden;
+  font-family: "DM Mono", ui-monospace, "Courier New", monospace;
+}
+
+.expression {
+  min-height: 20px;
+  font-size: 0.85rem;
+  color: var(--lcd-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.display {
+  margin-top: 8px;
+  font-size: 2.3rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--lcd-text);
+  word-break: break-all;
+}
+
+.display.is-long {
+  font-size: 1.5rem;
+}
+
+.display.is-error {
+  font-size: 1.05rem;
+  color: #ff9b85;
+}
+
+/* ----- Keys (CSS Grid) ----- */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+}
+
+.key {
+  padding: 15px 0 13px;
+  border: none;
+  border-radius: 10px;
+  background: var(--key);
+  color: var(--key-text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--key-edge), 0 6px 8px rgba(60, 50, 30, 0.18);
+  transition: transform 0.06s, box-shadow 0.06s;
+}
+
+.key:hover {
+  filter: brightness(1.03);
+}
+
+.key:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--key-edge);
+}
+
+.key:focus-visible {
+  outline: 3px solid #2a6df4;
+  outline-offset: 2px;
+}
+
+.key-op {
+  background: var(--dark-key);
+  color: #f3f0e8;
+  box-shadow: 0 4px 0 var(--dark-edge), 0 6px 8px rgba(0, 0, 0, 0.25);
+}
+
+.key-op:active {
+  box-shadow: 0 1px 0 var(--dark-edge);
+}
+
+.key-clear {
+  background: var(--brick);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--brick-edge), 0 6px 8px rgba(0, 0, 0, 0.2);
+}
+
+.key-clear:active {
+  box-shadow: 0 1px 0 var(--brick-edge);
+}
+
+.key-util {
+  background: #d5cfbf;
+  box-shadow: 0 4px 0 #a79f8b, 0 6px 8px rgba(60, 50, 30, 0.18);
+}
+
+.key-util:active {
+  box-shadow: 0 1px 0 #a79f8b;
+}
+
+.key-equals {
+  grid-row: span 2; /* tall "=" key on the right */
+  background: var(--orange);
+  color: #fff;
+  font-size: 1.6rem;
+  box-shadow: 0 4px 0 var(--orange-edge), 0 6px 8px rgba(120, 40, 0, 0.3);
+}
+
+.key-equals:active {
+  box-shadow: 0 1px 0 var(--orange-edge);
+}
+
+.key-zero {
+  grid-column: span 2;
+}
+
+.hint {
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: #7c7563;
+  text-align: center;
+}
+
+@media (max-width: 380px) {
+  .calculator {
+    padding: 14px 14px 18px;
+  }
+  .key {
+    padding: 13px 0 11px;
+    font-size: 1.1rem;
+  }
+  .display {
+    font-size: 1.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key {
+    transition: none;
+  }
+}
