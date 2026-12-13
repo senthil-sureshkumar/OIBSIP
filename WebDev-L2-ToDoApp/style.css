@@ -1,0 +1,364 @@
+/* ===== To-Do: "paper and ink" ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --paper: #f4efe4;
+  --paper-2: #ebe4d5;
+  --ink: #1d1b17;
+  --soft: #6c675b;
+  --line: #d6cdb8;
+  --accent: #d9482b;      /* tomato */
+  --accent-ink: #ffffff;
+  --done: #2f6b4f;        /* muted green for completed */
+}
+
+:root[data-theme="dark"] {
+  --paper: #171612;
+  --paper-2: #211f19;
+  --ink: #f1ece0;
+  --soft: #a29c8b;
+  --line: #36332b;
+  --accent: #ef6a4d;
+  --accent-ink: #171612;
+  --done: #7fc7a1;
+}
+
+body {
+  min-height: 100vh;
+  padding: 48px 20px 64px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", "Segoe UI", system-ui, Arial, sans-serif;
+  line-height: 1.5;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sheet {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.meta {
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+/* ===== Masthead ===== */
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.masthead h1 {
+  margin: 26px 0 22px;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 11vw, 5.2rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.masthead .dot {
+  color: var(--accent);
+}
+
+.progress-track {
+  height: 6px;
+  margin-top: 10px;
+  background: var(--line);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.35s ease;
+}
+
+.link-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: var(--accent);
+}
+
+/* ===== Add form ===== */
+.task-form {
+  display: flex;
+  margin-top: 36px;
+  border: 2px solid var(--ink);
+  background: var(--paper-2);
+}
+
+.task-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 16px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.05rem;
+}
+
+.task-form input::placeholder {
+  color: var(--soft);
+}
+
+.task-form input:focus {
+  outline: none;
+}
+
+.task-form:focus-within {
+  box-shadow: 4px 4px 0 var(--accent);
+}
+
+.btn-add {
+  padding: 0 26px;
+  border: none;
+  border-left: 2px solid var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-add:hover {
+  filter: brightness(1.08);
+}
+
+.btn-add:focus-visible,
+.act:focus-visible,
+.link-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.form-error {
+  min-height: 26px;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* ===== List blocks ===== */
+.block {
+  margin-top: 28px;
+}
+
+.block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.block-head h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.55rem;
+  letter-spacing: -0.01em;
+}
+
+.count {
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--soft);
+}
+
+.task-list {
+  list-style: none;
+}
+
+/* ===== One task (ruled line) ===== */
+.task {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 20px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  animation: fade-in 0.25s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.task-info {
+  min-width: 0;
+}
+
+.task-text {
+  display: block;
+  font-size: 1.08rem;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.task-time {
+  display: block;
+  margin-top: 2px;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--soft);
+}
+
+.task-buttons {
+  display: flex;
+  gap: 16px;
+}
+
+.act {
+  padding: 4px 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.act:hover {
+  border-bottom-color: var(--ink);
+}
+
+.act-complete {
+  color: var(--done);
+}
+
+.act-complete:hover {
+  border-bottom-color: var(--done);
+}
+
+.act-delete {
+  color: var(--accent);
+}
+
+.act-delete:hover {
+  border-bottom-color: var(--accent);
+}
+
+.block-done .task-text {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  color: var(--soft);
+}
+
+.edit-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 2px solid var(--ink);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.05rem;
+}
+
+.edit-input:focus {
+  outline: none;
+  box-shadow: 3px 3px 0 var(--accent);
+}
+
+.edit-input.has-error {
+  border-color: var(--accent);
+}
+
+/* ===== Empty states and footer ===== */
+.empty {
+  padding: 22px 0;
+  color: var(--soft);
+  font-style: italic;
+}
+
+.empty[hidden] {
+  display: none;
+}
+
+.clear-link {
+  margin-top: 14px;
+}
+
+.clear-link[hidden] {
+  display: none;
+}
+
+.foot {
+  margin-top: 48px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--soft);
+}
+
+/* ===== Small screens ===== */
+@media (max-width: 560px) {
+  body {
+    padding: 28px 16px 48px;
+  }
+  .task {
+    grid-template-columns: 1fr;
+  }
+  .task-buttons {
+    gap: 18px;
+  }
+  .btn-add {
+    padding: 0 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task,
+  .progress-fill {
+    animation: none;
+    transition: none;
+  }
+}

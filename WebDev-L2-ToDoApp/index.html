@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do App | OIBSIP Web Development</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="sheet">
+
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <p class="meta"><span id="greeting">Hello</span> &middot; <span id="today"></span></p>
+        <button id="theme-toggle" class="link-btn" type="button">Dark mode</button>
+      </div>
+      <h1>Today's<br />tasks<span class="dot">.</span></h1>
+
+      <div class="progress">
+        <p class="meta"><span id="progress-text">No tasks yet</span> &middot; <span id="progress-percent">0%</span></p>
+        <div class="progress-track" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+    </header>
+
+    <!-- Add a task -->
+    <form id="task-form" class="task-form" autocomplete="off">
+      <label for="task-input" class="sr-only">New task</label>
+      <input id="task-input" type="text" placeholder="Write a task and press Enter" maxlength="120" />
+      <button type="submit" class="btn-add">Add Task</button>
+    </form>
+    <p id="form-error" class="form-error" role="alert"></p>
+
+    <!-- Pending -->
+    <section class="block" aria-labelledby="pending-title">
+      <div class="block-head">
+        <h2 id="pending-title">Pending Tasks</h2>
+        <span id="pending-count" class="count">0 pending</span>
+      </div>
+      <ul id="pending-list" class="task-list"></ul>
+      <p id="pending-empty" class="empty">Nothing left to do. Enjoy your day.</p>
+    </section>
+
+    <!-- Completed -->
+    <section class="block block-done" aria-labelledby="completed-title">
+      <div class="block-head">
+        <h2 id="completed-title">Completed Tasks</h2>
+        <span id="completed-count" class="count">0 completed</span>
+      </div>
+      <ul id="completed-list" class="task-list"></ul>
+      <p id="completed-empty" class="empty">Nothing completed yet. Start with the first one.</p>
+      <button id="clear-completed" class="link-btn clear-link" type="button" hidden>Clear completed</button>
+    </section>
+
+    <p class="foot">Saved in this browser with localStorage.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
